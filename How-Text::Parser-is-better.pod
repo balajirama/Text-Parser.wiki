@@ -1,6 +1,4 @@
-=head1 How Text::Parser is better
-
-=head2 General text parsing in Perl
+=head1 General text parsing in Perl
 
 Most programs use text parsing and they do it in a bad way:
 
@@ -15,9 +13,9 @@ Most programs use text parsing and they do it in a bad way:
 
 This is ugly code.
 
-=head2 Better code with Text::Parser
+=head1 Better code with Text::Parser
 
-Simplest code:
+=head2 Simplest code:
 
   use Text::Parser;
 
@@ -25,7 +23,7 @@ Simplest code:
   $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
   $parser->read($fname);
 
-Example parser class:
+=head2 Example parser class:
 
   package NewParser;
   use Moose;
