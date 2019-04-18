@@ -28,7 +28,7 @@ Example parser:
     'uc($1) eq "EMAIL:" and defined($2)' => sub {
       my $self = shift;
       return $self->field(1);
-    };
+    },
   );
   
   sub BUILDARGS {
