@@ -1,4 +1,6 @@
-=head1 Main purpose of this class
+=head1 How Text::Parser is better
+
+=head2 General text parsing in Perl
 
 Most programs use text parsing and they do it in a bad way:
 
@@ -11,7 +13,9 @@ Most programs use text parsing and they do it in a bad way:
   }
   close FH;
 
-This is ugly code. And if it is a complex text format, can look very horrible. Instead, your text parser could look as beautiful as this:
+This is ugly code.
+
+=head2 Better code with Text::Parser
 
   use Text::Parser;
 
