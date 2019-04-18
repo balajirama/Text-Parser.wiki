@@ -29,7 +29,7 @@ Example parser class:
   );
   
   sub BUILDARGS {
-    return {auto_chomp => 1, auto_split => 1, auto_trim => 'b'};
+    return {auto_chomp => 1, auto_split => 1, auto_trim => 'b', extractor => __PACKAGE__};
   }
 
 In the main program:
