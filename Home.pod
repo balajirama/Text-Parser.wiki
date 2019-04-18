@@ -1,0 +1,18 @@
+=head1 Main purpose of this class
+
+Most programs use text parsing and they do it in a bad way:
+
+  open FH, "<$fname" or die "Can't open file $fname";
+  while(<FH>) {
+    chomp;
+    $_ = trim $_;  # from String::Util
+    my (@fields) = split /\s+/;
+    # do something
+  }
+  close FH;
+
+This is ugly code. And if it is a complex text format, can look very horrible. Instead, your text parser could look as beautiful as this:
+
+  my $parser = Text::Parser->new(auto_chomp => 1, auto_split => 1, auto_trim => 'b');
+  $parser->read($fname);
+
