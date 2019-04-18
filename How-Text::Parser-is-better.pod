@@ -15,7 +15,9 @@ This is ugly code.
 
 =head1 Better code with Text::Parser
 
-=head2 Simplest code:
+=head2 Simplest code
+
+You can define a simple parser in just a few lines in your C<::main> program
 
   use Text::Parser;
 
@@ -23,7 +25,9 @@ This is ugly code.
   $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
   $parser->read($fname);
 
-=head2 Example parser class:
+=head2 Example parser class
+
+For complex text formats with multiple rules:
 
   package NewParser;
   use Moose;
