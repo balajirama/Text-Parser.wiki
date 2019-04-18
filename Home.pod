@@ -14,10 +14,7 @@ Most programs use text parsing and they do it in a bad way:
 This is ugly code. And if it is a complex text format, can look very horrible. Instead, your text parser could look as beautiful as this:
 
   my $parser = Text::Parser->new(auto_chomp => 1, auto_split => 1, auto_trim => 'b');
-  my $rex = Text::Parser::RecordExtractor->new();
-  $rex->add_rule('COLLECT_EMAIL', 'uc($1) eq "EMAIL:" and defined($2)', \&get_email);
-  $rex->apply_all_rules();
-  $parser->record_extractor($rex);
+  $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
   $parser->read($fname);
 
 Example parser:
