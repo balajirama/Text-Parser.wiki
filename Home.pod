@@ -17,6 +17,8 @@ This is ugly code.
 
 =head2 Better code with Text::Parser
 
+Simplest code:
+
   use Text::Parser;
 
   my $parser = Text::Parser->new(auto_chomp => 1, auto_split => 1, auto_trim => 'b');
