@@ -33,3 +33,7 @@ Example parser:
       return $self->field(1);
     };
   );
+  
+  sub BUILDARGS {
+    
+  }
