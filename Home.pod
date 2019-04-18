@@ -17,7 +17,7 @@ This is ugly code. And if it is a complex text format, can look very horrible. I
   $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
   $parser->read($fname);
 
-Example parser:
+Example parser class:
 
   package NewParser;
   use Moose;
@@ -25,12 +25,16 @@ Example parser:
   use Text::Parser::RecordExtractor;
   
   new_rule 'COLLECT_EMAIL' => (
-    'uc($1) eq "EMAIL:" and defined($2)' => sub {
-      my $self = shift;
-      return $self->field(1);
-    },
+    'uc($1) eq "EMAIL:" and defined($2)' => \&get_email,
   );
   
   sub BUILDARGS {
-    
+    return {auto_chomp => 1, auto_split => 1, auto_trim => 'b'};
   }
+
+In the main program:
+
+  use NewParser;
+  
+  my $parser = NewParser->new();
+  $parser->read($fname);
