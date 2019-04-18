@@ -22,7 +22,7 @@ You can define a simple parser in just a few lines in your C<::main> program
   use Text::Parser;
 
   my $parser = Text::Parser->new(auto_chomp => 1, auto_split => 1, auto_trim => 'b');
-  $parser->extract_records('uc($1) eq "EMAIL:" and defined($2) and $2 eq ${-1}' => \&get_email);
+  $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
   $parser->read($fname);
 
 =head2 Example parser class
