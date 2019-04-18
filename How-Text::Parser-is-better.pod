@@ -2,10 +2,11 @@
 
 Most programs use text parsing and they do it in a bad way:
 
+  use String::Util 'trim';
   open FH, "<$fname" or die "Can't open file $fname";
   while(<FH>) {
     chomp;
-    $_ = trim $_;  # from String::Util
+    $_ = trim $_;
     my (@fields) = split /\s+/;
     # do something
   }
