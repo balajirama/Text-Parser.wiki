@@ -129,7 +129,7 @@ For complex text formats with multiple rules:
  package NewParser;
  use Moose;
  extends 'Text::Parser';
- use Text::Parser::ExtractionRule;
+ use Text::Parser::Utils;
  
  extraction_rule COLLECT_EMAIL =>
    'uc($1) eq "EMAIL:" and $# == 2' => sub { return $_[0]->field(2); };
