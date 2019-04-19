@@ -149,7 +149,7 @@ For complex text formats with multiple rules:
  sub BUILDARGS {
    return {
      auto_chomp => 1,   auto_split => 1,
-     auto_trim  => 'b', extraction_rule_source  => __PACKAGE__,
+     auto_trim  => 'b', auto_save_record => __PACKAGE__,
    };
  }
 
