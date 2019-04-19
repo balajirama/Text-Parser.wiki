@@ -79,10 +79,7 @@ You can define a simple parser in just a few lines in your C<::main> program
                     auto_chomp => 1, auto_split => 1, auto_trim => 'b');
  
  $parser->extract_records(
-   'uc($1) eq "EMAIL:" and $# == 2' => sub {
-     my $self = shift;
-     return $self->field(1);
-   });
+   'uc($1) eq "EMAIL:" and $# == 2' => sub { return $_->field(1); });
  
  $parser->read($fname);
 
