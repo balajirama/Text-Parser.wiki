@@ -35,7 +35,7 @@ For complex text formats with multiple rules:
   extends 'Text::Parser';
   use Text::Parser::RecordExtractor;
   
-  new_rule 'COLLECT_EMAIL', 'uc($1) eq "EMAIL:" and defined($2)' => \&get_email;
+  extraction_rule 'COLLECT_EMAIL', 'uc($1) eq "EMAIL:" and defined($2)' => \&get_email;
   
   sub BUILDARGS {
     return {
