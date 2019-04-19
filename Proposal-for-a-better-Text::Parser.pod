@@ -22,7 +22,7 @@ And if the file enables line-wrapping, this is very difficult to write.
 
 =head1 Text::Parser based code so far
 
-There is a required for you to make a derived class.
+There is a requirement to make a derived class. This is not so good. Here's the result for a simple example.
 
  package My::Parser;
  use Moose;
