@@ -28,7 +28,7 @@ You can define a simple parser in just a few lines in your C<::main> program
  use Text::Parser;
  
  my $parser = Text::Parser->new(auto_chomp => 1, auto_split => 1, auto_trim => 'b');
- $parser->extract_records('uc() eq "EMAIL:" and defined()' => \&get_email);
+ $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
  $parser->read($fname);
 
 =head2 Complex parser class
@@ -40,7 +40,8 @@ For complex text formats with multiple rules:
  extends 'Text::Parser';
  use Text::Parser::RecordExtractor;
  
- extraction_rule 'COLLECT_EMAIL', 'uc() eq "EMAIL:" and defined()' => \&get_email;
+ extraction_rule 'COLLECT_EMAIL', 'uc($1) eq "EMAIL:" and defined($2)' => \&get_email;
+ extraction_rule 'ADDRESS1', 'uc($1) eq "ADDRESS:"' => \&get_address; 
  
  sub BUILDARGS {
    return {
