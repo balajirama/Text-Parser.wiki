@@ -105,7 +105,8 @@ For complex text formats with multiple rules:
  extraction_rule COLLECT_EMAIL =>
    'uc($1) eq "EMAIL:" and $# == 2' => sub { return $_[0]->field(2); };
  extraction_rule FirstName =>
-   '$1 eq "First" and $2 eq "Name:" and $# > 2' => sub { join ' ', ( $_[0]->splice_fields(1, $self->NF-1) );}; 
+   '$1 eq "First" and $2 eq "Name:" and $# > 2' =>
+            sub { join ' ', ( $_[0]->splice_fields(1, $self->NF-1) );}; 
  
  # ... more extraction rules can be defined.
 
