@@ -61,6 +61,10 @@ The number of lines in the code is comparable - not lesser.
 
 One has to remember to call C<SUPER::save_record>. What a pain!
 
+=item *
+
+Again, if there are many things to parse, it could have a long chain of if/else blocks.
+
 =back
 
 =head1 Proposal for Text::Parser
