@@ -69,7 +69,20 @@ Again, if there are many things to parse, it could have a long chain of if/else 
 
 =head1 Proposal for Text::Parser
 
-=head2 Simplest parser
+=head2 New syntax proposal
+
+For simple parsers written directly in C<::main> or somewhere else, use the C<extract_record()> method of L<Text::Parser>. The method takes two arguments, the first is a conditional string which is tested for each line and the second is a subroutine reference that is executed if the conditional passes. The beauty is in the new syntax of the conditional string, and the fact that the subroutine can access the parser object in $_.
+
+Syntax for the conditional string:
+
+ $0 is $self->this_line or the current line (full).
+ $n is $self->field(n-1) or the first field in the line
+ $# is $self->NF or the number of fields in the line
+ ${-n} is the nth element of the line counted from last, or $self->field(-n)
+
+For complex parsers, it is still a good idea to create a derived class. But the derived class can specify rules right in the package directly, by calling C<extraction_rule>, C<modify_rule>, or C<copy_rules_from> methods.
+
+=head2 Simplest example parser
 
 You can define a simple parser in just a few lines in your C<::main> program
 
@@ -77,20 +90,13 @@ You can define a simple parser in just a few lines in your C<::main> program
  
  my $parser = Text::Parser->new(
                     auto_chomp => 1, auto_split => 1, auto_trim => 'b');
- 
- $parser->extract_records(
+ $parser->extract_record(
    'uc($1) eq "EMAIL:" and $# == 2' => sub { return $_->field(1); });
- 
  $parser->read($fname);
 
-This is a much simpler code. It very succinctly describes what the text parser will do. It focuses on being a clear specification, rather than complex code.
+This is a much more beautiful code. It very succinctly describes what the text parser will do. It focuses on being a clear specification, rather than an obscure while loop which a programmer has to read and make sense of.
 
- # $0 is $self->this_line or the current line (full).
- # $n is $self->field(n-1) or the first field in the line
- # $# is $self->NF or the number of fields in the line
- # ${-n} is the nth element of the line counted from last, or $self->field(-n)
-
-=head2 Complex parser class
+=head2 Complex parser class example
 
 For complex text formats with multiple rules:
 
@@ -107,10 +113,16 @@ For complex text formats with multiple rules:
  
  # ... more extraction rules can be defined.
 
+ copy_rules_from 'AnotherParser';
+ 
+ # You can modify conditional or the action subroutine, or both
+ modify_rule SOME_RULE => '$1 eq "*|DATAENDS"';
+ # The above rule saves no record in this condition.
+
  sub BUILDARGS {
    return {
      auto_chomp => 1,   auto_split => 1,
-     auto_trim  => 'b', extractor  => __PACKAGE__,
+     auto_trim  => 'b', extraction_rule_source  => __PACKAGE__,
    };
  }
 
