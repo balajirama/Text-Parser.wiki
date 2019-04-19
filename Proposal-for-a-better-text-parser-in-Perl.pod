@@ -93,7 +93,7 @@ It is good to have a last conditional as simple C<1> to be tested as a default w
 
 =item * 
 
-Support for the new syntax of the conditional string. See below:
+Support a brand new syntax of the string code. See below:
 
  $0 is $self->this_line or the current line (full).
  $n is $self->field(n-1) or the first field in the line
