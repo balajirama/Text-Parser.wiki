@@ -1,4 +1,4 @@
-=head1 Text parsing in Perl so far
+=head1 Text parsing today in Perl
 
 Most programs use text parsing and they do it in a bad way:
 
