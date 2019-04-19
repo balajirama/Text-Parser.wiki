@@ -71,7 +71,33 @@ Again, if there are many things to parse, it could have a long chain of if/else 
 
 =head2 New syntax proposal
 
-For simple parsers written directly in C<::main> or somewhere else, use the C<extract_record()> method of L<Text::Parser>. The method takes two arguments, the first is a conditional string which is tested for each line and the second is a subroutine reference that is executed if the conditional passes. The beauty is in the new syntax of the conditional string, and the fact that the subroutine can access the parser object in $_.
+For simple parsers written directly in C<::main> or somewhere else, use the C<extract_record()> method of L<Text::Parser>.
+
+=over 4
+
+=item *
+
+The method takes two arguments, the first is a conditional string which is tested for each line and the second is a subroutine reference that is executed if the conditional passes.
+
+=item * 
+
+Support for the new syntax of the conditional string. See below:
+
+=item *
+
+The subroutine can access the parser object in $_.
+
+=item *
+
+If the second element is not passed, then no record is saved when this condition passes.
+
+=item *
+
+The conditionals will be tested in the order in which they are specified in the code.
+
+=item *
+
+It is good to have a last conditional as simple C<1> to be tested as a default when all other conditionals fail.
 
 Syntax for the conditional string:
 
@@ -117,6 +143,7 @@ For complex text formats with multiple rules:
  
  # You can modify conditional or the action subroutine, or both
  modify_rule SOME_RULE => '$1 eq "*|DATAENDS"';
+ 
  # The above rule saves no record in this condition.
 
  sub BUILDARGS {
