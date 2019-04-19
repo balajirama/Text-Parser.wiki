@@ -2,16 +2,16 @@
 
 Most programs use text parsing and they do it in a bad way:
 
-`use String::Util 'trim';`
+`use String::Util 'trim';
 
-`open FH, "<$fname" or die "Can't open file $fname";`
-`while(<FH>) {`
-  `chomp;`
-  `$_ = trim $_;`
-  `my (@fields) = split /\s+/;`
-  `# do something`
-`}`
-`close FH;`
+open FH, "<$fname" or die "Can't open file $fname";
+while(<FH>) {
+  chomp;
+  $_ = trim $_;
+  my (@fields) = split /\s+/;
+  # do something
+}
+close FH;`
 
 This is ugly. Also the part where it says C<# do something> can be laboriously complex with several if/else blocks. And if the file enables line-wrapping, this is very difficult to write.
 
