@@ -5,19 +5,61 @@ Most programs use text parsing and they do it in a bad way:
  use String::Util 'trim';
  
  open FH, "<$fname" or die "Can't open file $fname";
+ my @records = ();
  while(<FH>) {
    chomp;
    $_ = trim $_;
    my (@fields) = split /\s+/;
    # do something
+   next if @fields < 2 or uc $fields[0] ne 'EMAIL:';
+   push @records, $fields[1];
  }
  close FH;
 
-This is ugly. Also the part where it says C<# do something> can be laboriously complex with several if/else blocks. And if the file enables line-wrapping, this is very difficult to write.
+This is ugly. Also the part after it says C<# do something> can be laboriously complex with several if/else blocks. For the sake of simplicity we have a very simple set of records in C<@records>.
+
+And if the file enables line-wrapping, this is very difficult to write.
 
 =head1 Text::Parser based code today
 
+There is a required for you to make a derived class.
 
+ package My::Parser;
+ use Moose;
+ extends 'Text::Parser';
+ 
+ sub BUILDARGS {
+   return {auto_split => 1, auto_chomp => 1, auto_trim => 'b'};
+ }
+ 
+ sub save_record {
+   my $self = shift;
+   return if $self->NF < 2 or uc $self->field(0) ne 'EMAIL:';
+   $self->SUPER::save_record($self->field(1));
+ }
+
+Now in the C<::main> program:
+
+ use My::Parser;
+
+ my $parser = My::Parser->new();
+ $parser->read($fname);
+
+Now, the C<::main> program is surely smaller and much simpler. But still this is not very good.
+
+=over 4
+
+=item *
+
+You need to create a new class, and define functions etc.
+
+=item *
+
+The number of lines in the code is comparable - not lesser.
+
+=item *
+
+One has to remember to call C<SUPER::save_record>. What a pain!
 
 =head1 Proposal for Text::Parser
 
@@ -29,8 +71,14 @@ You can define a simple parser in just a few lines in your C<::main> program
  
  my $parser = Text::Parser->new(
                     auto_chomp => 1, auto_split => 1, auto_trim => 'b');
- $parser->extract_records('uc($1) eq "EMAIL:" and defined($2)' => \&get_email);
+ $parser->extract_records(
+   'uc($1) eq "EMAIL:" and defined($2)' => sub {
+     my $self = shift;
+     return $self->field(1)
+   });
  $parser->read($fname);
+
+This is a much simpler code. It very succinctly describes what the text parser will do. It focuses on being a specification, rather than on something else.
 
 =head2 Complex parser class
 
@@ -42,10 +90,16 @@ For complex text formats with multiple rules:
  use Text::Parser::RecordExtractor;
  
  extraction_rule 'COLLECT_EMAIL',
-     'uc($1) eq "EMAIL:" and defined($2)' => \&get_email;
- extraction_rule 'ADDRESS1',
-     'uc($1) eq "ADDRESS:"' => \&get_address; 
+     'uc($1) eq "EMAIL:" and $# == 2' => \&get_email;
+ extraction_rule 'FirstName',
+     '$1 eq "First" and $2 eq "Name:" and $# > 2' => \&get_address; 
  
+ # ... more extraction rules can be defined.
+ # $0 is $self->this_line or the complete line.
+ # $n is $self->field(n-1) or the first field in the line
+ # $# is $self->NF or the number of fields in the line
+ # ${-n} is the nth element of the line counted from last, or $self->field(-n)
+
  sub BUILDARGS {
    return {
      auto_chomp => 1,   auto_split => 1,
