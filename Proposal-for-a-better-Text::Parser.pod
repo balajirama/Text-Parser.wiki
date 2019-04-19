@@ -20,7 +20,7 @@ This is ugly. Also the part after it says C<# do something> can be laboriously c
 
 And if the file enables line-wrapping, this is very difficult to write.
 
-=head1 Text::Parser based code today
+=head1 Text::Parser based code so far
 
 There is a required for you to make a derived class.
 
@@ -34,7 +34,7 @@ There is a required for you to make a derived class.
  
  sub save_record {
    my $self = shift;
-   return if $self->NF < 2 or uc $self->field(0) ne 'EMAIL:';
+   return if $self->NF != 2 or uc $self->field(0) ne 'EMAIL:';
    $self->SUPER::save_record($self->field(1));
  }
 
@@ -71,14 +71,21 @@ You can define a simple parser in just a few lines in your C<::main> program
  
  my $parser = Text::Parser->new(
                     auto_chomp => 1, auto_split => 1, auto_trim => 'b');
+ 
  $parser->extract_records(
-   'uc($1) eq "EMAIL:" and defined($2)' => sub {
+   'uc($1) eq "EMAIL:" and $# == 2' => sub {
      my $self = shift;
-     return $self->field(1)
+     return $self->field(1);
    });
+ 
  $parser->read($fname);
 
-This is a much simpler code. It very succinctly describes what the text parser will do. It focuses on being a specification, rather than on something else.
+This is a much simpler code. It very succinctly describes what the text parser will do. It focuses on being a clear specification, rather than complex code.
+
+ # $0 is $self->this_line or the current line (full).
+ # $n is $self->field(n-1) or the first field in the line
+ # $# is $self->NF or the number of fields in the line
+ # ${-n} is the nth element of the line counted from last, or $self->field(-n)
 
 =head2 Complex parser class
 
@@ -95,10 +102,6 @@ For complex text formats with multiple rules:
      '$1 eq "First" and $2 eq "Name:" and $# > 2' => \&get_address; 
  
  # ... more extraction rules can be defined.
- # $0 is $self->this_line or the complete line.
- # $n is $self->field(n-1) or the first field in the line
- # $# is $self->NF or the number of fields in the line
- # ${-n} is the nth element of the line counted from last, or $self->field(-n)
 
  sub BUILDARGS {
    return {
