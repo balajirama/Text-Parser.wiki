@@ -77,7 +77,19 @@ For simple parsers written directly in C<::main> or somewhere else, use the C<ex
 
 =item *
 
-The method takes two arguments, the first is a conditional string which is tested for each line and the second is a subroutine reference that is executed if the conditional passes.
+The method takes two arguments, both of them could be either a string conditional, or a subroutine reference. Internally they will be converted to subroutine references and saved as that. The first will be called B<conditional> and the second will be called B<action>.
+
+=item *
+
+An action is run if the corresponding conditional passes. The first conditional that passes, triggers the action and all later conditionals will be ignored.
+
+=item *
+
+The conditionals will be tested in the order in which they are specified in the code.
+
+=item *
+
+It is good to have a last conditional as simple C<1> to be tested as a default when all other conditionals fail.
 
 =item * 
 
@@ -90,19 +102,11 @@ Support for the new syntax of the conditional string. See below:
 
 =item *
 
-The subroutine can access the parser object in $_.
+When the conditional or the action are written as subroutine, it can access the parser object in $_.
 
 =item *
 
-If the second element is not passed, then no record is saved when this condition passes.
-
-=item *
-
-The conditionals will be tested in the order in which they are specified in the code.
-
-=item *
-
-It is good to have a last conditional as simple C<1> to be tested as a default when all other conditionals fail.
+If the action is not passed, then no record is saved when this conditional passes. That means, if the conditional passes, and there is no action, then no record will be saved.
 
 =back
 
@@ -132,7 +136,7 @@ For complex text formats with multiple rules:
  use Text::Parser::Utils;
  
  extraction_rule COLLECT_EMAIL =>
-   'uc($1) eq "EMAIL:" and $# == 2' => sub { return $_[0]->field(2); };
+   'uc($1) eq "EMAIL:" and $# == 2' => 'return $2';
  extraction_rule FirstName =>
    '$1 eq "First" and $2 eq "Name:" and $# > 2' =>
             sub { join ' ', ( $_[0]->splice_fields(1, $self->NF-1) );}; 
