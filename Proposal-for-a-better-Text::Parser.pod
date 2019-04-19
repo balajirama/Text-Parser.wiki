@@ -61,6 +61,8 @@ The number of lines in the code is comparable - not lesser.
 
 One has to remember to call C<SUPER::save_record>. What a pain!
 
+=back
+
 =head1 Proposal for Text::Parser
 
 =head2 Simplest parser
