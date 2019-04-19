@@ -83,6 +83,11 @@ The method takes two arguments, the first is a conditional string which is teste
 
 Support for the new syntax of the conditional string. See below:
 
+ $0 is $self->this_line or the current line (full).
+ $n is $self->field(n-1) or the first field in the line
+ $# is $self->NF or the number of fields in the line
+ ${-n} is the nth element of the line counted from last, or $self->field(-n)
+
 =item *
 
 The subroutine can access the parser object in $_.
@@ -99,12 +104,7 @@ The conditionals will be tested in the order in which they are specified in the 
 
 It is good to have a last conditional as simple C<1> to be tested as a default when all other conditionals fail.
 
-Syntax for the conditional string:
-
- $0 is $self->this_line or the current line (full).
- $n is $self->field(n-1) or the first field in the line
- $# is $self->NF or the number of fields in the line
- ${-n} is the nth element of the line counted from last, or $self->field(-n)
+=back
 
 For complex parsers, it is still a good idea to create a derived class. But the derived class can specify rules right in the package directly, by calling C<extraction_rule>, C<modify_rule>, or C<copy_rules_from> methods.
 
